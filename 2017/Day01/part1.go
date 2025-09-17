@@ -1,9 +1,9 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"os"
+	"strconv"
 )
 
 func filepathToString(filepath string) string {
@@ -14,26 +14,18 @@ func filepathToString(filepath string) string {
     return string(content)
 }
 
-func filepathToStringArray(filepath string) []string {
-	file, err := os.Open(filepath)
-	if err != nil {
-		panic(err)
-	}
-	defer file.Close()
-
-	var lines []string
-	scanner := bufio.NewScanner(file)
-	for scanner.Scan() {
-		lines = append(lines, scanner.Text())
-	}
-	if err := scanner.Err(); err != nil {
-		panic(err)
-	}
-	return lines
-}
-
 func aoc(filepath string) {
-	fmt.Println("Hello world")
+	input := filepathToString(filepath)
+	result := 0
+
+	for i := 0; i < len(input); i++ {
+		if input[i] == input[(i + 1) % len(input)] {
+			number, _ := strconv.Atoi(string(input[i]))
+			result += number
+		}
+	}
+
+	fmt.Println("Le résultat est :", result)
 }
 
 func main() {

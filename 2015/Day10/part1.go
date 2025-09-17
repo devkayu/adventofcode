@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strconv"
 )
 
 func filepathToString(filepath string) string {
@@ -33,7 +34,13 @@ func filepathToStringArray(filepath string) []string {
 }
 
 func aoc(filepath string) {
-	fmt.Println("Hello world")
+
+	for i := 0; i < 40; i++ {
+		sequence, _ := strconv.Atoi(filepath)
+		nextSequence := int(float32(sequence) * 1.303577269)
+		filepath = strconv.Itoa(nextSequence)
+		fmt.Println(filepath)
+	}
 }
 
 func main() {
