@@ -13,10 +13,8 @@ EXTENSION=$2
 mkdir -p "$YEAR"
 
 for i in $(seq -w 1 25); do
-    DAY_FOLDER="$YEAR/Day$i"
-    mkdir -p "$DAY_FOLDER"
-    cp "./template/$EXTENSION/template.$EXTENSION" "$DAY_FOLDER/part1.$EXTENSION"
-    cp "./template/$EXTENSION/template.$EXTENSION" "$DAY_FOLDER/part2.$EXTENSION"
+    DAY_FILE="$YEAR/day$i"
+    cp "./template/template.$EXTENSION" "$DAY_FILE.$EXTENSION"
 done
 
 echo "Advent of Code structure for $YEAR created with $EXTENSION files"

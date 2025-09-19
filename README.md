@@ -19,7 +19,7 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the year
 | [Day 9](./2024/Day09)  | ✅       | Completed successfully! |
 | [Day 10](./2024/Day10) | ✅       | Completed successfully! |
 | [Day 11](./2024/Day11) | ✅       | Completed successfully! |
-| [Day 12](./2024/Day12) | ✅       | Completed successfully! |
+| [Day 12](./2024/Day12) | ❌       | Pending...              |
 | [Day 13](./2024/Day13) | ✅       | Completed successfully! |
 | [Day 14](./2024/Day14) | ✅       | Completed successfully! |
 | [Day 15](./2024/Day15) | ✅       | Completed successfully! |
@@ -28,9 +28,9 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the year
 | [Day 18](./2024/Day18) | ✅       | Completed successfully! |
 | [Day 19](./2024/Day19) | ✅       | Completed successfully! |
 | [Day 20](./2024/Day20) | ✅       | Completed successfully! |
-| [Day 21](./2024/Day21) | ✅       | Completed successfully! |
+| [Day 21](./2024/Day21) | ❌       | Pending...              |
 | [Day 22](./2024/Day22) | ✅       | Completed successfully! |
-| [Day 23](./2024/Day23) | ✅       | Completed successfully! |
+| [Day 23](./2024/Day23) | ❌       | Pending...              |
 | [Day 24](./2024/Day24) | ✅       | Completed successfully! |
 | [Day 25](./2024/Day25) | ✅       | Completed successfully! |
 
@@ -40,12 +40,12 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the year
 
 |          Day           |  Status  |          Notes          |
 |------------------------|----------|-------------------------|
-| [Day 1](./2023/Day01)  | ✅       | Completed successfully! |
-| [Day 2](./2023/Day02)  | ✅       | Completed successfully! |
-| [Day 3](./2023/Day03)  | ✅       | Completed successfully! |
-| [Day 4](./2023/Day04)  | ✅       | Completed successfully! |
-| [Day 5](./2023/Day05)  | ✅       | Completed successfully! |
-| [Day 6](./2023/Day06)  | ✅       | Completed successfully! |
+| [Day 1](./2023/Day01)  | ❌       | Pending...              |
+| [Day 2](./2023/Day02)  | ❌       | Pending...              |
+| [Day 3](./2023/Day03)  | ❌       | Pending...              |
+| [Day 4](./2023/Day04)  | ❌       | Pending...              |
+| [Day 5](./2023/Day05)  | ❌       | Pending...              |
+| [Day 6](./2023/Day06)  | ❌       | Pending...              |
 | [Day 7](./2023/Day07)  | ❌       | Pending...              |
 | [Day 8](./2023/Day08)  | ❌       | Pending...              |
 | [Day 9](./2023/Day09)  | ❌       | Pending...              |
@@ -72,19 +72,19 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the year
 
 |          Day           |  Status  |          Notes          |
 |------------------------|----------|-------------------------|
-| [Day 1](./2022/Day01)  | ✅       | Completed successfully! |
-| [Day 2](./2022/Day02)  | ✅       | Completed successfully! |
-| [Day 3](./2022/Day03)  | ✅       | Completed successfully! |
-| [Day 4](./2022/Day04)  | ✅       | Completed successfully! |
-| [Day 5](./2022/Day05)  | ✅       | Completed successfully! |
-| [Day 6](./2022/Day06)  | ✅       | Completed successfully! |
-| [Day 7](./2022/Day07)  | ✅       | Completed successfully! |
-| [Day 8](./2022/Day08)  | ✅       | Completed successfully! |
-| [Day 9](./2022/Day09)  | ✅       | Completed successfully! |
-| [Day 10](./2022/Day10) | ✅       | Completed successfully! |
-| [Day 11](./2022/Day11) | ✅       | Completed successfully! |
-| [Day 12](./2022/Day12) | ✅       | Completed successfully! |
-| [Day 13](./2022/Day13) | ✅       | Completed successfully! |
+| [Day 1](./2022/Day01)  | ❌       | Pending...              |
+| [Day 2](./2022/Day02)  | ❌       | Pending...              |
+| [Day 3](./2022/Day03)  | ❌       | Pending...              |
+| [Day 4](./2022/Day04)  | ❌       | Pending...              |
+| [Day 5](./2022/Day05)  | ❌       | Pending...              |
+| [Day 6](./2022/Day06)  | ❌       | Pending...              |
+| [Day 7](./2022/Day07)  | ❌       | Pending...              |
+| [Day 8](./2022/Day08)  | ❌       | Pending...              |
+| [Day 9](./2022/Day09)  | ❌       | Pending...              |
+| [Day 10](./2022/Day10) | ❌       | Pending...              |
+| [Day 11](./2022/Day11) | ❌       | Pending...              |
+| [Day 12](./2022/Day12) | ❌       | Pending...              |
+| [Day 13](./2022/Day13) | ❌       | Pending...              |
 | [Day 14](./2022/Day14) | ❌       | Pending...              |
 | [Day 15](./2022/Day15) | ❌       | Pending...              |
 | [Day 16](./2022/Day16) | ❌       | Pending...              |
@@ -232,7 +232,7 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the year
 
 |          Day           |  Status  |          Notes          |
 |------------------------|----------|-------------------------|
-| [Day 1](./2017/Day01)  | ✅       | Completed successfully! |
+| [Day 1](./2017/Day01)  | ❌       | Pending...              |
 | [Day 2](./2017/Day02)  | ❌       | Pending...              |
 | [Day 3](./2017/Day03)  | ❌       | Pending...              |
 | [Day 4](./2017/Day04)  | ❌       | Pending...              |
@@ -264,9 +264,9 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the year
 
 |          Day           |  Status  |          Notes          |
 |------------------------|----------|-------------------------|
-| [Day 1](./2016/Day01)  | ✅       | Completed successfully! |
-| [Day 2](./2016/Day02)  | ✅       | Completed successfully! |
-| [Day 3](./2016/Day03)  | ✅       | Completed successfully! |
+| [Day 1](./2016/Day01)  | ❌       | Pending...              |
+| [Day 2](./2016/Day02)  | ❌       | Pending...              |
+| [Day 3](./2016/Day03)  | ❌       | Pending...              |
 | [Day 4](./2016/Day04)  | ❌       | Pending...              |
 | [Day 5](./2016/Day05)  | ❌       | Pending...              |
 | [Day 6](./2016/Day06)  | ❌       | Pending...              |
@@ -296,15 +296,15 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the year
 
 |          Day           |  Status  |          Notes          |
 |------------------------|----------|-------------------------|
-| [Day 1](./2015/Day01)  | ✅       | Completed successfully! |
-| [Day 2](./2015/Day02)  | ✅       | Completed successfully! |
-| [Day 3](./2015/Day03)  | ✅       | Completed successfully! |
-| [Day 4](./2015/Day04)  | ✅       | Completed successfully! |
-| [Day 5](./2015/Day05)  | ✅       | Completed successfully! |
-| [Day 6](./2015/Day06)  | ✅       | Completed successfully! |
-| [Day 7](./2015/Day07)  | ✅       | Completed successfully! |
-| [Day 8](./2015/Day08)  | ✅       | Completed successfully! |
-| [Day 9](./2015/Day09)  | ✅       | Completed successfully! |
+| [Day 1](./2015/Day01)  | ❌       | Pending...              |
+| [Day 2](./2015/Day02)  | ❌       | Pending...              |
+| [Day 3](./2015/Day03)  | ❌       | Pending...              |
+| [Day 4](./2015/Day04)  | ❌       | Pending...              |
+| [Day 5](./2015/Day05)  | ❌       | Pending...              |
+| [Day 6](./2015/Day06)  | ❌       | Pending...              |
+| [Day 7](./2015/Day07)  | ❌       | Pending...              |
+| [Day 8](./2015/Day08)  | ❌       | Pending...              |
+| [Day 9](./2015/Day09)  | ❌       | Pending...              |
 | [Day 10](./2015/Day10) | ❌       | Pending...              |
 | [Day 11](./2015/Day11) | ❌       | Pending...              |
 | [Day 12](./2015/Day12) | ❌       | Pending...              |
