@@ -1,11 +1,12 @@
 package main
 
 import (
-	"fmt"
-	"strings"
-	"math"
 	"bufio"
+	"fmt"
 	"os"
+	"strconv"
+	"strings"
+	"sync"
 )
 
 func filepathToStringArray(filepath string) []string {
@@ -26,213 +27,102 @@ func filepathToStringArray(filepath string) []string {
 	return lines
 }
 
-var (
-	numericKeypad = map[string][2]int{
-		"7": {0, 0},
-		"8": {0, 1},
-		"9": {0, 2},
-		"4": {1, 0},
-		"5": {1, 1},
-		"6": {1, 2},
-		"1": {2, 0},
-		"2": {2, 1},
-		"3": {2, 2},
-		"0": {3, 1},
-		"A": {3, 2},
+type cacheKey struct {
+	S string
+	d int
+}
+
+type CachedLength struct {
+	cache map[cacheKey]int
+	mu    sync.Mutex
+}
+
+func NewCachedLength() *CachedLength {
+	return &CachedLength{
+		cache: make(map[cacheKey]int),
 	}
-	directionalKeypad = map[string][2]int{
-		"^": {0, 1},
-		"A": {0, 2},
-		"<": {1, 0},
-		"v": {1, 1},
-		">": {1, 2},
+}
+
+func getPath(ss string) string {
+	symbols := "789456123_0A<v>"
+	ssSlice := []rune(ss)
+
+	y, x := divmod(strings.Index(symbols, string(ssSlice[0])), 3)
+	Y, X := divmod(strings.Index(symbols, string(ssSlice[1])), 3)
+
+	var S strings.Builder
+	for i := 0; i < X-x; i++ {
+		S.WriteString(">")
+	}
+	for i := 0; i < Y-y; i++ {
+		S.WriteString("v")
+	}
+	for i := 0; i < y-Y; i++ {
+		S.WriteString("0")
+	}
+	for i := 0; i < x-X; i++ {
+		S.WriteString("<")
 	}
 
-	DIRECTIONS = map[string][2]int{
-		"v": {1, 0},
-		"^": {-1, 0},
-		">": {0, 1},
-		"<": {0, -1},
+	if (y == 3 && X == 0) || (Y == 3 && x == 0) {
+		return S.String()
 	}
-)
 
-func getPermutations(s string) []string {
-	uniquePerms := make(map[string]bool)
-	var result []string
-	permute([]rune(s), 0, uniquePerms)
-
-	for perm := range uniquePerms {
-		result = append(result, perm)
+	runes := []rune(S.String())
+	for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
+		runes[i], runes[j] = runes[j], runes[i]
 	}
+	return string(runes)
+}
+
+func (cl *CachedLength) getLength(S string, d int) int {
+	key := cacheKey{S: S, d: d}
+
+	cl.mu.Lock()
+	if val, ok := cl.cache[key]; ok {
+		cl.mu.Unlock()
+		return val
+	}
+	cl.mu.Unlock()
+
+	if d < 0 {
+		return len(S) + 1
+	}
+
+	result := 0
+	ss := zip("A"+S, S+"A")
+	for _, s := range ss {
+		result += cl.getLength(getPath(s), d-1)
+	}
+
+	cl.mu.Lock()
+	cl.cache[key] = result
+	cl.mu.Unlock()
+
 	return result
 }
 
-func permute(runes []rune, start int, uniquePerms map[string]bool) {
-	if start == len(runes)-1 {
-		uniquePerms[string(runes)] = true
-		return
-	}
-
-	for i := start; i < len(runes); i++ {
-		runes[start], runes[i] = runes[i], runes[start]
-		permute(runes, start+1, uniquePerms)
-		runes[start], runes[i] = runes[i], runes[start]
-	}
+func divmod(a, b int) (int, int) {
+	return a / b, a % b
 }
 
-type Position [2]int
-
-func getSequence1(sequence string, depth int, useDir bool, current Position) int {
-	if sequence == "" {
-		return 0
+func zip(s1, s2 string) []string {
+	var result []string
+	for i := 0; i < len(s1) && i < len(s2); i++ {
+		result = append(result, string(s1[i])+string(s2[i]))
 	}
-	var keypad map[string][2]int
-	if useDir {
-		keypad = directionalKeypad
-	} else {
-		keypad = numericKeypad
-	}
-	row, col := 0, 0
-	if current == [2]int{-1, -1} {
-		row, col = keypad["A"][0], keypad["A"][1]
-	} else {
-		row, col = current[0], current[1]
-	}
-	targetRow, targetCol := keypad[string(sequence[0])][0], keypad[string(sequence[0])][1]
-
-	dr, dc := targetRow - row, targetCol - col
-	var moves string
-	if dr > 0 {
-		moves += strings.Repeat("v", dr)
-	} else {
-		moves += strings.Repeat("^", -dr)
-	}
-	if dc > 0 {
-		moves += strings.Repeat(">", dc)
-	} else {
-		moves += strings.Repeat("<", -dc)
-	}
-	if depth == 0 {
-		return len(moves) + getSequence1(sequence[1:], depth, useDir, [2]int{targetRow, targetCol}) + 1
-	}
-	var candidates []int
-	for _, permutation := range getPermutations(moves) {
-		tmpRow, tmpCol := row, col
-		validPermutation := true
-		for _, move := range permutation {
-			dr, dc := DIRECTIONS[string(move)][0], DIRECTIONS[string(move)][1]
-			tmpRow, tmpCol = tmpRow + dr, tmpCol + dc
-			isValid := false
-			for _, dirs := range keypad {
-				if tmpRow == dirs[0] && tmpCol == dirs[1] {
-					isValid = true
-					break
-				}
-			}
-			if !isValid {
-				validPermutation = false
-				break
-			}
-		}
-		if validPermutation {
-			candidates = append(candidates, getSequence1(permutation + "A", depth - 1, true, [2]int{-1, -1}))
-		}
-	}
-	if len(moves) == 0 {
-		candidates = append(candidates, getSequence1("A", depth - 1, true, [2]int{-1, -1}))
-	}
-	min_len := math.MaxInt64
-	for _, candidate := range candidates {
-		if candidate < min_len {
-			min_len = candidate
-		}
-	}
-	if min_len < 0 {
-		panic("Invalid sequence: " + sequence)
-	}
-	return min_len + getSequence1(sequence[1:], depth, useDir, [2]int{targetRow, targetCol})
-}
-
-func getSequence2(sequence string, depth int, useDir bool, current Position) int {
-	if sequence == "" {
-		return 0
-	}
-	var keypad map[string][2]int
-	if useDir {
-		keypad = directionalKeypad
-	} else {
-		keypad = numericKeypad
-	}
-	row, col := 0, 0
-	if current == [2]int{-1, -1} {
-		row, col = keypad["A"][0], keypad["A"][1]
-	} else {
-		row, col = current[0], current[1]
-	}
-	targetRow, targetCol := keypad[string(sequence[0])][0], keypad[string(sequence[0])][1]
-
-	dr, dc := targetRow - row, targetCol - col
-	var moves string
-	if dr > 0 {
-		moves += strings.Repeat("v", dr)
-	} else {
-		moves += strings.Repeat("^", -dr)
-	}
-	if dc > 0 {
-		moves += strings.Repeat(">", dc)
-	} else {
-		moves += strings.Repeat("<", -dc)
-	}
-	if depth <= 0 {
-		return len(moves) + getSequence2(sequence[1:], depth, useDir, [2]int{targetRow, targetCol}) + 1
-	}
-	var candidates []int
-	for _, permutation := range getPermutations(moves) {
-		tmpRow, tmpCol := row, col
-		validPermutation := true
-		for _, move := range permutation {
-			dr, dc := DIRECTIONS[string(move)][0], DIRECTIONS[string(move)][1]
-			tmpRow, tmpCol = tmpRow + dr, tmpCol + dc
-			isValid := false
-			for _, dirs := range keypad {
-				if tmpRow == dirs[0] && tmpCol == dirs[1] {
-					isValid = true
-					break
-				}
-			}
-			if !isValid {
-				validPermutation = false
-				break
-			}
-		}
-		if validPermutation {
-			candidates = append(candidates, getSequence2(permutation + "A", depth - 1, true, [2]int{-1, -1}))
-		}
-	}
-	if len(moves) == 0 {
-		candidates = append(candidates, getSequence2("A", depth - 1, true, [2]int{-1, -1}))
-	}
-	min_len := math.MaxInt64
-	for _, candidate := range candidates {
-		if candidate < min_len {
-			min_len = candidate
-		}
-	}
-	if min_len < 0 {
-		panic("Invalid sequence: " + sequence)
-	}
-	return min_len + getSequence2(sequence[1:], depth, useDir, [2]int{targetRow, targetCol})
+	return result
 }
 
 func part1(filepath string) {
 	file := filepathToStringArray(filepath)
 	result := 0
+	cl := NewCachedLength()
 
 	for _, line := range file {
-		var id int
-		fmt.Sscanf(line, "%dA", &id)
-		length := getSequence1(line, 2, false, [2]int{-1, -1})
-		result += id * length
+		var val int
+		fmt.Sscanf(line, "%dA", &val)
+		result += val * cl.getLength(strconv.Itoa(val), 2)
 	}
 	fmt.Println(result)
 }
@@ -240,13 +130,12 @@ func part1(filepath string) {
 func part2(filepath string) {
 	file := filepathToStringArray(filepath)
 	result := 0
+	cl := NewCachedLength()
 
 	for _, line := range file {
-		var id int
-		fmt.Sscanf(line, "%dA", &id)
-		fmt.Println(line)
-		length := getSequence2(line, 25, false, [2]int{-1, -1})
-		result += id * length
+		var val int
+		fmt.Sscanf(line, "%dA", &val)
+		result += val * cl.getLength(strconv.Itoa(val), 25)
 	}
 	fmt.Println(result)
 }
