@@ -1,8 +1,8 @@
 package main
 
 import (
-	"fmt"
 	"bufio"
+	"fmt"
 	"os"
 )
 
@@ -49,47 +49,79 @@ func getAreaAndPerimeter(file []string, x, y, rows, cols int, region byte, check
 	return
 }
 
-func getSides(file []string, rows, cols int, cases map[Position]bool, target byte) (sides int) {
-	interiorAngles := 0
-	directions := []Position{
-		{-1, 0},{1, 0},{0, -1},{0, 1},
+func isPosInBounds(rows, cols, posX, posY int) bool {
+	if (posX < 0 || posX >= rows) {
+		return false
 	}
-	checked := make(map[Position]int)
-	for pos := range cases {
-		nbNeighbour := 0
-		for _, dir := range directions {
-			if pos.X + dir.X < 0 || pos.X + dir.X >= len(file) {
-				nbNeighbour++
-			}
-			if pos.Y + dir.Y < 0 || pos.Y + dir.Y >= len(file[0]) {
-				nbNeighbour++
-			}
-			if pos.X + dir.X >= 0 && pos.X + dir.X < len(file) && pos.Y + dir.Y >= 0 && pos.Y + dir.Y < len(file[0]) && file[pos.X + dir.X][pos.Y + dir.Y] != target {
-				nbNeighbour++
-				checked[Position{pos.X + dir.X, pos.Y + dir.Y}]++
-			}
-		}
+	if (posY < 0 || posY >= cols) {
+		return false
+	}
+	return true
+}
 
-		switch nbNeighbour {
-		case 2:
-			fmt.Print("+90")
-			interiorAngles += 90
-			break
-		case 3:
-			fmt.Print("+180")
-			interiorAngles += 180
-			break
+func checkForCorners(p Position, file []string, target byte, rows, cols int) int {
+	nc := 0
+
+	if ((!isPosInBounds(rows, cols, p.X + 1, p.Y) || file[p.X + 1][p.Y] != target) && (!isPosInBounds(rows, cols, p.X, p.Y + 1) || file[p.X][p.Y + 1] != target)) {
+		nc++
+	}
+	if ((!isPosInBounds(rows, cols, p.X + 1, p.Y) || file[p.X + 1][p.Y] != target) && (!isPosInBounds(rows, cols, p.X, p.Y - 1) || file[p.X][p.Y - 1] != target)) {
+		nc++
+	}
+	if ((!isPosInBounds(rows, cols, p.X - 1, p.Y) || file[p.X - 1][p.Y] != target) && (!isPosInBounds(rows, cols, p.X, p.Y + 1) || file[p.X][p.Y + 1] != target)) {
+		nc++
+	}
+	if ((!isPosInBounds(rows, cols, p.X - 1, p.Y) || file[p.X - 1][p.Y] != target) && (!isPosInBounds(rows, cols, p.X, p.Y - 1) || file[p.X][p.Y - 1] != target)) {
+		nc++
+	}
+
+	if ((isPosInBounds(rows, cols, p.X + 1, p.Y) && file[p.X + 1][p.Y] == target) && (isPosInBounds(rows, cols, p.X, p.Y + 1) && file[p.X][p.Y + 1] == target) && (!isPosInBounds(rows, cols, p.X + 1, p.Y + 1) || file[p.X + 1][p.Y + 1] != target)) {
+		nc++
+	}
+	if ((isPosInBounds(rows, cols, p.X + 1, p.Y) && file[p.X + 1][p.Y] == target) && (isPosInBounds(rows, cols, p.X, p.Y - 1) && file[p.X][p.Y - 1] == target) && (!isPosInBounds(rows, cols, p.X + 1, p.Y - 1) || file[p.X + 1][p.Y - 1] != target)) {
+		nc++
+	}
+	if ((isPosInBounds(rows, cols, p.X - 1, p.Y) && file[p.X - 1][p.Y] == target) && (isPosInBounds(rows, cols, p.X, p.Y + 1) && file[p.X][p.Y + 1] == target) && (!isPosInBounds(rows, cols, p.X - 1, p.Y + 1) || file[p.X - 1][p.Y + 1] != target)) {
+		nc++
+	}
+	if ((isPosInBounds(rows, cols, p.X - 1, p.Y) && file[p.X - 1][p.Y] == target) && (isPosInBounds(rows, cols, p.X, p.Y - 1) && file[p.X][p.Y - 1] == target) && (!isPosInBounds(rows, cols, p.X - 1, p.Y - 1) || file[p.X - 1][p.Y - 1] != target)) {
+		nc++
+	}
+
+	return nc
+}
+
+func getSides(file []string, rows, cols, indexX, indexY int, visited map[Position]bool, target byte) (sides int) {
+	directions := []Position{
+		{0, -1}, {-1, 0}, {0, 1}, {1, 0},
+	}
+
+	start := Position{indexX, indexY}
+	var q []Position
+	q = append(q, start)
+	area := 0
+	corners := 0
+	for len(q) > 0 {
+		p := q[0]
+		q = q[1:]
+		if visited[Position{p.X, p.Y}] {
+			continue
+		}
+		visited[Position{p.X, p.Y}] = true
+		area++
+		corners += checkForCorners(p, file, target, rows, cols)
+		for _, direction := range directions {
+			next := Position{p.X + direction.X, p.Y + direction.Y}
+			if (!isPosInBounds(rows, cols, next.X, next.Y) || file[next.X][next.Y] != target) {
+				continue
+			}
+			if (isPosInBounds(rows, cols, next.X, next.Y) && file[next.X][next.Y] == target && !visited[Position{next.X, next.Y}]) {
+				q = append(q, next)
+			}
 		}
 	}
-	for _, nb := range checked {
-		if nb == 2 {
-			fmt.Print("+270")
-			interiorAngles += 270
-		}
-	}
-	fmt.Println()
-	sides = (interiorAngles / 180) + 2
-	return
+
+	return area * corners
 }
 
 func getArea(file []string, x, y, rows, cols int, region byte, checked [][]bool, cases map[Position]bool) (area int) {
@@ -137,21 +169,18 @@ func part2(filepath string) {
 
 	rows := len(file)
 	cols := len(file[0])
-	checked := make([][]bool, rows)
-	for i := range checked {
-		checked[i] = make([]bool, cols)
-	}
+	visited := make(map[Position]bool)
 	result := 0
 	for i := 0; i < rows; i++ {
 		for j := 0; j < cols; j++ {
-			if !checked[i][j] {
-				cases := make(map[Position]bool)
-				area := getArea(file, i, j, rows, cols, file[i][j], checked, cases)
-				sides := getSides(file, rows, cols, cases, file[i][j])
-				fmt.Println(area, sides)
-				fmt.Println()
-				result += area * sides
+			if (visited[Position{i, j}]) {
+				continue
 			}
+			if !isPosInBounds(rows, cols, i, j) {
+				continue
+			}
+			cost := getSides(file, rows, cols, i, j, visited, byte(file[i][j]))
+			result += cost
 		}
 	}
 	fmt.Println(result)

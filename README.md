@@ -19,7 +19,7 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the year
 | [Day 9](./2024/Day09)  | ✅       | Completed successfully! |
 | [Day 10](./2024/Day10) | ✅       | Completed successfully! |
 | [Day 11](./2024/Day11) | ✅       | Completed successfully! |
-| [Day 12](./2024/Day12) | ❌       | Pending...              |
+| [Day 12](./2024/Day12) | ✅       | Completed successfully! |
 | [Day 13](./2024/Day13) | ✅       | Completed successfully! |
 | [Day 14](./2024/Day14) | ✅       | Completed successfully! |
 | [Day 15](./2024/Day15) | ✅       | Completed successfully! |
