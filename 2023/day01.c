@@ -1,82 +1,103 @@
-#include <string.h>
-#include <stdio.h>
-
-/*
-** EPITECH PROJECT, 2024
-** libs
-** File description:
-** slice
-*/
-
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
+#include <stdio.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/stat.h>
 
-static int count_words(char const *str, int len)
+char *load_file_in_mem(char const *filepath)
 {
-    int result = 0;
+    struct stat s;
+    char *content = NULL;
+    int fd = 0;
 
-    for (int i = 0; i < len; i++) {
-        if (str[i] == '\0')
-            continue;
-        result++;
-        while (str[i] != '\0')
-            i++;
+    stat(filepath, &s);
+    content = malloc(sizeof(char) * (s.st_size + 1));
+    fd = open(filepath, O_RDONLY);
+    read(fd, content, s.st_size);
+    close(fd);
+    content[s.st_size] = '\0';
+    return content;
+}
+
+static const char *digits[10] = {
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    NULL
+};
+
+int check_for_digit(char const *str, int i)
+{
+    for (int index = 0; digits[index] != NULL; index++) {
+        if (strncmp(str + i, digits[index], strlen(digits[index])) == 0)
+            return index + 1;
     }
-    return result;
+    return -1;
 }
-
-static char *copy_str(const char *str, int len)
-{
-    char *result = malloc(sizeof(char) * (len + 1));
-
-    strcpy(result, str);
-    return result;
-}
-
-static void replace_chars(char *str, char const *separators, bool inverted)
-{
-    for (int i = 0; str[i] != '\0'; i++) {
-        if (inverted)
-            str[i] = !strchr(separators, str[i]) ? '\0' : str[i];
-        else
-            str[i] = strchr(separators, str[i]) ? '\0' : str[i];
-    }
-}
-
-char **slice(char const *str, char const *separators, bool inverted)
-{
-    int index = 0;
-    int nb_words = 0;
-    int len = strlen(str);
-    char *copy = strdup(str);
-    char **result = NULL;
-
-    replace_chars(copy, separators, inverted);
-    nb_words = count_words(copy, len);
-    result = malloc(sizeof(char *) * (nb_words + 1));
-    for (int i = 0; i < len; i++) {
-        if (copy[i] == '\0')
-            continue;
-        result[index] = copy_str(&copy[i], strlen(&copy[i]));
-        index++;
-        i += strlen(&copy[i]);
-    }
-    result[index] = NULL;
-    free(copy);
-    return result;
-}
-
-
 
 void part1(char *filepath)
 {
-    printf("Hello world\n");
+    char *file = NULL;
+    int result = 0;
+    int tmp = 0;
+
+    file = load_file_in_mem(filepath);
+    for (int i = 0; file[i] != '\0'; i++) {
+        if (file[i] >= '0' && file[i] <= '9' && tmp < 10)
+            tmp = (file[i] - '0') * 10;
+        if (file[i] >= '0' && file[i] <= '9' && tmp >= 10) {
+            tmp -= (tmp % 10);
+            tmp += file[i] - '0';
+        }
+        if (file[i] == '\n') {
+            result += tmp;
+            tmp = 0;
+        }
+    }
+    printf("%d\n", result);
+    free(file);
 }
 
 void part2(char *filepath)
 {
-    printf("Hello world\n");
+    char *file = NULL;
+    int result = 0;
+    int tmp = 0;
+
+    file = load_file_in_mem(filepath);
+    for (int i = 0; file[i] != '\0'; i++) {
+        if (tmp < 10) {
+            if (file[i] >= '0' && file[i] <= '9') {
+                tmp = (file[i] - '0') * 10;
+                tmp += file[i] - '0';
+            } else if (check_for_digit(file, i) != -1) {
+                tmp = check_for_digit(file, i) * 10;
+                tmp += check_for_digit(file, i);
+            }
+        } else {
+            if (file[i] >= '0' && file[i] <= '9') {
+                tmp -= (tmp % 10);
+                tmp += file[i] - '0';
+            } else if (check_for_digit(file, i) != -1) {
+                tmp -= (tmp % 10);
+                tmp += check_for_digit(file, i);
+            }
+        }
+        if (file[i] == '\n' || file[i] == '\0') {
+            result += tmp;
+            tmp = 0;
+        }
+    }
+    printf("%d\n", result);
+    free(file);
 }
 
 int main(int argc, char **argv)
