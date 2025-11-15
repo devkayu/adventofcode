@@ -6,6 +6,19 @@
 #include <unistd.h>
 #include <sys/stat.h>
 
+static const char *digits[10] = {
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    NULL
+};
+
 char *load_file_in_mem(char const *filepath)
 {
     struct stat s;
@@ -20,19 +33,6 @@ char *load_file_in_mem(char const *filepath)
     content[s.st_size] = '\0';
     return content;
 }
-
-static const char *digits[10] = {
-    "one",
-    "two",
-    "three",
-    "four",
-    "five",
-    "six",
-    "seven",
-    "eight",
-    "nine",
-    NULL
-};
 
 int check_for_digit(char const *str, int i)
 {
