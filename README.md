@@ -2,8 +2,7 @@
 
 Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the advent of code. Each day completed is marked with a ✅ (linked to its solution file), and days yet to be done are marked with ❌.
 
-
-<details><summary><b>Advent of Code 2024</b></summary>
+<details><summary><b>Advent of Code 2024, using Golang</b></summary>
 
 | Day | Status | Notes |
 |-----|--------|--------|
@@ -34,7 +33,7 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the adve
 | [Day 25](./2024/day25.go) | ✅ | Completed successfully! |
 </details>
 
-<details><summary><b>Advent of Code 2023</b></summary>
+<details><summary><b>Advent of Code 2023, using C</b></summary>
 
 | Day | Status | Notes |
 |-----|--------|--------|
