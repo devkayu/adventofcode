@@ -38,7 +38,7 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the adve
 | Day | Status |
 |-----|--------|
 | [Day 01](./2023/day01.c) | ✅ |
-| [Day 02](./2023/day02.c) | ❌ |
+| [Day 02](./2023/day02.c) | ✅ |
 | [Day 03](./2023/day03.c) | ❌ |
 | [Day 04](./2023/day04.c) | ❌ |
 | [Day 05](./2023/day05.c) | ❌ |
