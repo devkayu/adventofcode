@@ -21,7 +21,7 @@ echo "Advent of Code structure for $YEAR created with $EXTENSION files"
 README_FILE="README.md"
 mapfile -t MATCHING_LINES < <(grep '^| \[' README.md)
 for i in $(seq -w 1 25); do
-    new_line="| [Day $i](./$YEAR/day$i.$EXTENSION) | ❌       | Pending...              |"
+    new_line="| [Day $i](./$YEAR/day$i.$EXTENSION) | ❌ |"
     MATCHING_LINES+=("$new_line")
 done
 
@@ -59,8 +59,8 @@ for line in "${MATCHING_LINES[@]}"; do
         current_year="$year"
         ext=$(echo "$line"  | grep -oP '\.\K[^./)]+(?=\))')
         output+="\n\n<details><summary><b>Advent of Code $current_year, using ${LANGUAGES[$ext]}</b></summary>\n\n"
-        output+="| Day | Status | Notes |\n"
-        output+="|-----|--------|--------|\n"
+        output+="| Day | Status |\n"
+        output+="|-----|--------|\n"
     fi
     output+="$line\n"
 done

@@ -4,61 +4,61 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the adve
 
 <details><summary><b>Advent of Code 2024, using Golang</b></summary>
 
-| Day | Status | Notes |
-|-----|--------|--------|
-| [Day 01](./2024/day01.go) | ✅ | Completed successfully! |
-| [Day 02](./2024/day02.go) | ✅ | Completed successfully! |
-| [Day 03](./2024/day03.go) | ✅ | Completed successfully! |
-| [Day 04](./2024/day04.go) | ✅ | Completed successfully! |
-| [Day 05](./2024/day05.go) | ✅ | Completed successfully! |
-| [Day 06](./2024/day06.go) | ✅ | Completed successfully! |
-| [Day 07](./2024/day07.go) | ✅ | Completed successfully! |
-| [Day 08](./2024/day08.go) | ✅ | Completed successfully! |
-| [Day 09](./2024/day09.go) | ✅ | Completed successfully! |
-| [Day 10](./2024/day10.go) | ✅ | Completed successfully! |
-| [Day 11](./2024/day11.go) | ✅ | Completed successfully! |
-| [Day 12](./2024/day12.go) | ✅ | Completed successfully! |
-| [Day 13](./2024/day13.go) | ✅ | Completed successfully! |
-| [Day 14](./2024/day14.go) | ✅ | Completed successfully! |
-| [Day 15](./2024/day15.go) | ✅ | Completed successfully! |
-| [Day 16](./2024/day16.go) | ✅ | Completed successfully! |
-| [Day 17](./2024/day17.go) | ✅ | Completed successfully! |
-| [Day 18](./2024/day18.go) | ✅ | Completed successfully! |
-| [Day 19](./2024/day19.go) | ✅ | Completed successfully! |
-| [Day 20](./2024/day20.go) | ✅ | Completed successfully! |
-| [Day 21](./2024/day21.go) | ✅ | Completed successfully! |
-| [Day 22](./2024/day22.go) | ✅ | Completed successfully! |
-| [Day 23](./2024/day23.go) | ✅ | Completed successfully! |
-| [Day 24](./2024/day24.go) | ✅ | Completed successfully! |
-| [Day 25](./2024/day25.go) | ✅ | Completed successfully! |
+| Day | Status |
+|-----|--------|
+| [Day 01](./2024/day01.go) | ✅ |
+| [Day 02](./2024/day02.go) | ✅ |
+| [Day 03](./2024/day03.go) | ✅ |
+| [Day 04](./2024/day04.go) | ✅ |
+| [Day 05](./2024/day05.go) | ✅ |
+| [Day 06](./2024/day06.go) | ✅ |
+| [Day 07](./2024/day07.go) | ✅ |
+| [Day 08](./2024/day08.go) | ✅ |
+| [Day 09](./2024/day09.go) | ✅ |
+| [Day 10](./2024/day10.go) | ✅ |
+| [Day 11](./2024/day11.go) | ✅ |
+| [Day 12](./2024/day12.go) | ✅ |
+| [Day 13](./2024/day13.go) | ✅ |
+| [Day 14](./2024/day14.go) | ✅ |
+| [Day 15](./2024/day15.go) | ✅ |
+| [Day 16](./2024/day16.go) | ✅ |
+| [Day 17](./2024/day17.go) | ✅ |
+| [Day 18](./2024/day18.go) | ✅ |
+| [Day 19](./2024/day19.go) | ✅ |
+| [Day 20](./2024/day20.go) | ✅ |
+| [Day 21](./2024/day21.go) | ✅ |
+| [Day 22](./2024/day22.go) | ✅ |
+| [Day 23](./2024/day23.go) | ✅ |
+| [Day 24](./2024/day24.go) | ✅ |
+| [Day 25](./2024/day25.go) | ✅ |
 </details>
 
 <details><summary><b>Advent of Code 2023, using C</b></summary>
 
-| Day | Status | Notes |
-|-----|--------|--------|
-| [Day 01](./2023/day01.c) | ✅ | Completed successfully! |
-| [Day 02](./2023/day02.c) | ❌ | Pending... |
-| [Day 03](./2023/day03.c) | ❌ | Pending... |
-| [Day 04](./2023/day04.c) | ❌ | Pending... |
-| [Day 05](./2023/day05.c) | ❌ | Pending... |
-| [Day 06](./2023/day06.c) | ❌ | Pending... |
-| [Day 07](./2023/day07.c) | ❌ | Pending... |
-| [Day 08](./2023/day08.c) | ❌ | Pending... |
-| [Day 09](./2023/day09.c) | ❌ | Pending... |
-| [Day 10](./2023/day10.c) | ❌ | Pending... |
-| [Day 11](./2023/day11.c) | ❌ | Pending... |
-| [Day 12](./2023/day12.c) | ❌ | Pending... |
-| [Day 13](./2023/day13.c) | ❌ | Pending... |
-| [Day 14](./2023/day14.c) | ❌ | Pending... |
-| [Day 15](./2023/day15.c) | ❌ | Pending... |
-| [Day 16](./2023/day16.c) | ❌ | Pending... |
-| [Day 17](./2023/day17.c) | ❌ | Pending... |
-| [Day 18](./2023/day18.c) | ❌ | Pending... |
-| [Day 19](./2023/day19.c) | ❌ | Pending... |
-| [Day 20](./2023/day20.c) | ❌ | Pending... |
-| [Day 21](./2023/day21.c) | ❌ | Pending... |
-| [Day 22](./2023/day22.c) | ❌ | Pending... |
-| [Day 23](./2023/day23.c) | ❌ | Pending... |
-| [Day 24](./2023/day24.c) | ❌ | Pending... |
-| [Day 25](./2023/day25.c) | ❌ | Pending... |
+| Day | Status |
+|-----|--------|
+| [Day 01](./2023/day01.c) | ✅ |
+| [Day 02](./2023/day02.c) | ❌ |
+| [Day 03](./2023/day03.c) | ❌ |
+| [Day 04](./2023/day04.c) | ❌ |
+| [Day 05](./2023/day05.c) | ❌ |
+| [Day 06](./2023/day06.c) | ❌ |
+| [Day 07](./2023/day07.c) | ❌ |
+| [Day 08](./2023/day08.c) | ❌ |
+| [Day 09](./2023/day09.c) | ❌ |
+| [Day 10](./2023/day10.c) | ❌ |
+| [Day 11](./2023/day11.c) | ❌ |
+| [Day 12](./2023/day12.c) | ❌ |
+| [Day 13](./2023/day13.c) | ❌ |
+| [Day 14](./2023/day14.c) | ❌ |
+| [Day 15](./2023/day15.c) | ❌ |
+| [Day 16](./2023/day16.c) | ❌ |
+| [Day 17](./2023/day17.c) | ❌ |
+| [Day 18](./2023/day18.c) | ❌ |
+| [Day 19](./2023/day19.c) | ❌ |
+| [Day 20](./2023/day20.c) | ❌ |
+| [Day 21](./2023/day21.c) | ❌ |
+| [Day 22](./2023/day22.c) | ❌ |
+| [Day 23](./2023/day23.c) | ❌ |
+| [Day 24](./2023/day24.c) | ❌ |
+| [Day 25](./2023/day25.c) | ❌ |
