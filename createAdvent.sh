@@ -1,7 +1,7 @@
 #!/bin/bash
 
-if [ "$#" -ne 2 ]; then
-    echo "Usage: $0 <year> <file_extension>"
+if [ "$#" -ne 3 ]; then
+    echo "Usage: $0 <year> <file_extension> <days>"
     echo "file_extension must not contain a dot."
     echo "For example, python files must have a 'py' extension"
     exit 1
@@ -9,9 +9,10 @@ fi
 
 YEAR=$1
 EXTENSION=$2
+DAYS=$3
 mkdir -p "$YEAR"
 
-for i in $(seq -w 1 25); do
+for i in $(seq -w 1 $DAYS); do
     DAY_FILE="$YEAR/day$i"
     cp "./template/template.$EXTENSION" "$DAY_FILE.$EXTENSION"
 done
@@ -20,7 +21,7 @@ echo "Advent of Code structure for $YEAR created with $EXTENSION files"
 
 README_FILE="README.md"
 mapfile -t MATCHING_LINES < <(grep '^| \[' README.md)
-for i in $(seq -w 1 25); do
+for i in $(seq -w 1 $DAYS); do
     new_line="| [Day $i](./$YEAR/day$i.$EXTENSION) | ❌ |"
     MATCHING_LINES+=("$new_line")
 done
@@ -54,16 +55,17 @@ for line in "${MATCHING_LINES[@]}"; do
     year=$(echo "$line" | grep -oP '\./\K\d{4}')
     if [[ "$year" != "$current_year" ]]; then
         if [[ "$current_year" != "" ]]; then
-            output+="</details>"
+            output+="</details>\n"
         fi
         current_year="$year"
         ext=$(echo "$line"  | grep -oP '\.\K[^./)]+(?=\))')
-        output+="\n\n<details><summary><b>Advent of Code $current_year, using ${LANGUAGES[$ext]}</b></summary>\n\n"
+        output+="\n<details><summary><b>Advent of Code $current_year, using ${LANGUAGES[$ext]}</b></summary>\n\n"
         output+="| Day | Status |\n"
         output+="|-----|--------|\n"
     fi
     output+="$line\n"
 done
+output+="</details>"
 
 : > README.md
 printf "%b" "# Advent of Code Progress\n\n" >> README.md
