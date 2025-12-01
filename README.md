@@ -6,29 +6,17 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the adve
 
 | Day | Status |
 |-----|--------|
-| [Day 01](./2025/day01.py) | ❌ |
 | [Day 01](./2025/day01.py) | ✅ |
 | [Day 02](./2025/day02.py) | ❌ |
-| [Day 02](./2025/day02.py) | ❌ |
-| [Day 03](./2025/day03.py) | ❌ |
 | [Day 03](./2025/day03.py) | ❌ |
 | [Day 04](./2025/day04.py) | ❌ |
-| [Day 04](./2025/day04.py) | ❌ |
-| [Day 05](./2025/day05.py) | ❌ |
 | [Day 05](./2025/day05.py) | ❌ |
 | [Day 06](./2025/day06.py) | ❌ |
-| [Day 06](./2025/day06.py) | ❌ |
-| [Day 07](./2025/day07.py) | ❌ |
 | [Day 07](./2025/day07.py) | ❌ |
 | [Day 08](./2025/day08.py) | ❌ |
-| [Day 08](./2025/day08.py) | ❌ |
-| [Day 09](./2025/day09.py) | ❌ |
 | [Day 09](./2025/day09.py) | ❌ |
 | [Day 10](./2025/day10.py) | ❌ |
-| [Day 10](./2025/day10.py) | ❌ |
 | [Day 11](./2025/day11.py) | ❌ |
-| [Day 11](./2025/day11.py) | ❌ |
-| [Day 12](./2025/day12.py) | ❌ |
 | [Day 12](./2025/day12.py) | ❌ |
 </details>
 
