@@ -9,7 +9,7 @@ Welcome to my **Advent of Code** journey! 🎄 Below is my progress for the adve
 | [Day 01](./2025/day01.py) | ✅ |
 | [Day 02](./2025/day02.py) | ✅ |
 | [Day 03](./2025/day03.py) | ✅ |
-| [Day 04](./2025/day04.py) | ❌ |
+| [Day 04](./2025/day04.py) | ✅ |
 | [Day 05](./2025/day05.py) | ❌ |
 | [Day 06](./2025/day06.py) | ❌ |
 | [Day 07](./2025/day07.py) | ❌ |
