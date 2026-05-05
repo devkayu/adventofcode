@@ -31,7 +31,7 @@ func stringToLines(content string) []string {
 }
 
 func part1(filepath string) {
-	lists := stringToLines(readFileContent("./input.txt"))
+	lists := stringToLines(readFileContent(filepath))
 	leftList := []int{}
 	rightList := []int{}
 	sumSmallestDistances := 0
@@ -53,7 +53,7 @@ func part1(filepath string) {
 }
 
 func part2(filepath string) {
-	lists := stringToLines(readFileContent("./input.txt"))
+	lists := stringToLines(readFileContent(filepath))
 	leftList := []int{}
 	rightList := map[int]int{}
 	sumSimilarityScore := 0

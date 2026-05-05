@@ -6,6 +6,7 @@ import (
 	"log"
 	"math/big"
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -66,12 +67,19 @@ func part2(filepath string) {
 	result := 0
 
 	for _, line := range lines {
-		line = strings.ReplaceAll(line, "\n", "")
-		var joltage []int
+		line = strings.TrimSpace(line)
+		var joltage []rune
 		remove := len(line) - 12
 		for _, battery := range line {
-			for joltage
+			for len(joltage) > 0 && remove > 0 && joltage[len(joltage) - 1] < battery {
+				joltage = joltage[:len(joltage) - 1]
+				remove--
+			}
+			joltage = append(joltage, battery)
 		}
+		joltage = joltage[:12]
+		val, _ := strconv.Atoi(string(joltage))
+		result += val
 	}
 	println(result)
 }

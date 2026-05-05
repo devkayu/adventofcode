@@ -1,18 +1,10 @@
 ﻿param(
     [string]$Year,
-    [string]$Extension,
     [string]$Days
 )
 
-if (-not $Year -or -not $Extension -or -not $Days) {
-    Write-Host "Usage: .\script.ps1 <year> <file_extension> <days>"
-    Write-Host "file_extension must not contain a dot."
-    Write-Host "For example, python files must have a 'py' extension"
-    exit 1
-}
-
-if ($Extension -match '\.') {
-    Write-Host "Erreur : l'extension ne doit pas contenir de point (ex: py, js, cs)."
+if (-not $Year -or -not $Days) {
+    Write-Host "Usage: .\script.ps1 <year> <days>"
     exit 1
 }
 
@@ -20,17 +12,17 @@ New-Item -ItemType Directory -Path $Year -Force | Out-Null
 
 for ($i = 1; $i -le $Days; $i++) {
     $day = $i.ToString("00")
-    Copy-Item "template\template.$Extension" "$Year\day$day.$Extension" -Force
+    Copy-Item "template\template.go" "$Year\day$day.go" -Force
 }
 
-Write-Host "Advent of Code structure for $Year created with $Extension files."
+Write-Host "Advent of Code structure for $Year created with go files."
 
 $README_FILE = "README.md"
 $MATCHING_LINES = Select-String -Path $README_FILE -Pattern '^\| \[' | ForEach-Object { $_.Line }
 
 for ($i = 1; $i -le $Days; $i++) {
     $padded = "{0:D2}" -f $i
-    $new_line = "| [Day $padded](./$YEAR/day$padded.$EXTENSION) | ❌ |"
+    $new_line = "| [Day $padded](./$YEAR/day$padded.go) | ❌ |"
     $MATCHING_LINES += $new_line
 }
 
@@ -51,20 +43,6 @@ $MATCHING_LINES = @($sorted_lines)
 $current_year = ""
 $output = ""
 
-$LANGUAGES = @{
-    "c"   = "C"
-    "cpp" = "C++"
-    "go"  = "Golang"
-    "java"= "Java"
-    "jl"  = "Julia"
-    "kt"  = "Kotlin"
-    "lua" = "Lua"
-    "pl"  = "Perl"
-    "py"  = "Python"
-    "rb"  = "Ruby"
-    "rs"  = "Rust"
-}
-
 foreach ($line in $MATCHING_LINES) {
     $year = [regex]::Match($line, '\./(\d{4})').Groups[1].Value
     if ($year -ne $current_year) {
@@ -73,8 +51,7 @@ foreach ($line in $MATCHING_LINES) {
         }
         $current_year = $year
         $ext = [regex]::Match($line, '\.([^./)]+)\)').Groups[1].Value
-        $lang = $LANGUAGES[$ext]
-        $output += "`n<details><summary><b>Advent of Code $current_year, using $lang</b></summary>`n`n"
+        $output += "`n<details><summary><b>Advent of Code $current_year, using Golang</b></summary>`n`n"
         $output += "| Day | Status |`n"
         $output += "|-----|--------|`n"
     }

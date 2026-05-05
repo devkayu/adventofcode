@@ -1,28 +1,25 @@
 #!/bin/bash
 
-if [ "$#" -ne 3 ]; then
-    echo "Usage: $0 <year> <file_extension> <days>"
-    echo "file_extension must not contain a dot."
-    echo "For example, python files must have a 'py' extension"
+if [ "$#" -ne 2 ]; then
+    echo "Usage: $0 <year> <days>"
     exit 1
 fi
 
 YEAR=$1
-EXTENSION=$2
-DAYS=$3
+DAYS=$2
 mkdir -p "$YEAR"
 
 for i in $(seq -w 1 $DAYS); do
     DAY_FILE="$YEAR/day$i"
-    cp "./template/template.$EXTENSION" "$DAY_FILE.$EXTENSION"
+    cp "./template/template.go" "$DAY_FILE.go"
 done
 
-echo "Advent of Code structure for $YEAR created with $EXTENSION files"
+echo "Advent of Code structure for $YEAR created with go files"
 
 README_FILE="README.md"
 mapfile -t MATCHING_LINES < <(grep '^| \[' README.md)
 for i in $(seq -w 1 $DAYS); do
-    new_line="| [Day $i](./$YEAR/day$i.$EXTENSION) | ❌ |"
+    new_line="| [Day $i](./$YEAR/day$i.go) | ❌ |"
     MATCHING_LINES+=("$new_line")
 done
 
@@ -37,19 +34,6 @@ mapfile -t MATCHING_LINES <<< "$sorted_lines"
 
 current_year=""
 output=""
-declare -A LANGUAGES=(
-    ["c"]="C"
-    ["cpp"]="C++"
-    ["go"]="Golang"
-    ["java"]="Java"
-    ["jl"]="Julia"
-    ["kt"]="Kotlin"
-    ["lua"]="Lua"
-    ["pl"]="Perl"
-    ["py"]="Python"
-    ["rb"]="Ruby"
-    ["rs"]="Rust"
-)
 
 for line in "${MATCHING_LINES[@]}"; do
     year=$(echo "$line" | grep -oP '\./\K\d{4}')
@@ -59,7 +43,7 @@ for line in "${MATCHING_LINES[@]}"; do
         fi
         current_year="$year"
         ext=$(echo "$line"  | grep -oP '\.\K[^./)]+(?=\))')
-        output+="\n<details><summary><b>Advent of Code $current_year, using ${LANGUAGES[$ext]}</b></summary>\n\n"
+        output+="\n<details><summary><b>Advent of Code $current_year, using Golang</b></summary>\n\n"
         output+="| Day | Status |\n"
         output+="|-----|--------|\n"
     fi
